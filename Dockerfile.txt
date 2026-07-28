@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+# Tizim paketlarini va libzbar kutubxonasini o'rnatish
+RUN apt-get update && apt-get install -y \
+    libzbar0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Requirements va fayllarni nusxalash
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Loyihani ishga tushirish (o'zingizning fayl nomingizga qarab o'zgartiring)
+CMD ["python", "main.py"]
